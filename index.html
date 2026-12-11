@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b7a75">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الورشة">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>ورشة الصيانة</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css"
+</head>
+<body>
+<div class="w">
+<header>
+ <h1 data-i="ttl"></h1>
+ <div class="bar"><span id="st" data-s="saved"></span>
+ <button id="bk" data-i="bk"></button><button id="rs" data-i="rs"></button><input type="file" id="impf" accept=".json,application/json" hidden>
+ <select id="lg" aria-label="language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></div>
+</header>
+<div class="modes"><button id="m1" aria-pressed="true" data-i="mW"></button><button id="m2" aria-pressed="false" data-i="mS"></button><button id="m3" aria-pressed="false" data-i="mD"></button></div>
+<div class="tabs" role="tablist"><button role="tab" id="b1" aria-selected="true" data-i="t1"></button><button role="tab" id="b2" aria-selected="false" data-i="tB"></button><button role="tab" id="b3" aria-selected="false" data-i="tC"></button><button role="tab" id="b4" aria-selected="false" data-i="tP"></button><button role="tab" id="b5" aria-selected="false" data-i="tS"></button><button role="tab" id="b6" aria-selected="false" data-i="sS" hidden></button><button role="tab" id="b7" aria-selected="false" data-i="sR" hidden></button><button role="tab" id="b8" aria-selected="false" data-i="oD" hidden></button><button role="tab" id="b9" aria-selected="false" data-i="cD" hidden></button></div>
+<div class="row" id="dbar" hidden><label data-i="dt"></label><input type="date" id="dd" style="max-width:12rem"></div>
+
+<main id="p1">
+ <form id="fd" class="card" autocomplete="off">
+  <h2 data-i="nd"></h2>
+  <div class="g">
+   <div><label data-i="cust"></label><input name="customer" required></div>
+   <div><label data-i="phone"></label><input name="phone" inputmode="tel" dir="ltr" required></div>
+   <div><label data-i="dtype"></label><input name="type" required></div>
+  </div>
+  <div class="g">
+   <div><label data-i="price2"></label><input name="price" type="number" min="0" step="any" inputmode="decimal"></div>
+   <div><label data-i="paid"></label><input name="paid" type="number" min="0" step="any" inputmode="decimal"></div>
+   <div><label data-i="method"></label><select name="pmeth" style="width:100%"></select></div>
+  </div>
+  <div class="g">
+   <div><label data-i="parts"></label><textarea name="parts"></textarea></div>
+   <div><label data-i="cond"></label><textarea name="desc"></textarea></div>
+   <div><label data-i="photo"></label><input type="file" id="ph" accept="image/*" capture="environment"><div id="pv"></div></div>
+  </div>
+  <button class="pri" data-i="save"></button>
+ </form>
+ <div class="board" id="board"></div>
+</main>
+
+<main id="p2" hidden><section class="card"><h2 data-i="aB"></h2><form class="row" data-l="brands"><input name="n" data-p="nm" required><button class="pri" data-i="ad"></button></form><div class="chips" id="lb"></div></section></main>
+<main id="p3" hidden><section class="card"><h2 data-i="aC"></h2><form class="row" data-l="cats"><input name="n" data-p="nm" required><button class="pri" data-i="ad"></button></form><div class="chips" id="lc"></div></section></main>
+
+<main id="p4" hidden>
+ <form id="fp" class="card" autocomplete="off">
+  <h2 data-i="np"></h2>
+  <label data-i="pb2"></label><div class="chips" id="cb1"></div><input type="hidden" name="brand">
+  <label data-i="pc2"></label><div class="chips" id="cc1"></div><input type="hidden" name="cat">
+  <div class="g">
+   <div><label data-i="model"></label><input name="model" data-p="mdl2" required><div class="chips" id="cm1"></div></div>
+   <div><label data-i="grade"></label><input name="grade" list="gr" required></div>
+   <div><label data-i="tr"></label><input name="trader" list="trl"></div>
+   <div><label data-i="wh"></label><input name="wh" type="number" min="0" step="any" inputmode="decimal" required></div>
+   <div><label data-i="pct"></label><input name="pct" type="number" min="0" step="any" inputmode="decimal" value="30" required></div>
+  </div>
+  <div class="pvt" id="ppv"></div>
+  <button class="pri" data-i="add"></button>
+  <datalist id="gr"></datalist><datalist id="trl"></datalist>
+ </form>
+ <div class="card" id="lastc" hidden><h2 data-i="last"></h2><div class="strip" id="ls"></div><div class="act"><button id="lp" data-i="print"></button></div></div>
+ <div class="card"><h2 data-i="calc"></h2>
+  <div class="g"><div><label data-i="cost"></label><input id="cc" type="number" min="0" step="any" inputmode="decimal"></div>
+  <div><label data-i="pct"></label><input id="cp" type="number" min="0" step="any" inputmode="decimal" value="50"></div></div>
+  <div class="pvt" id="cr"></div></div>
+</main>
+
+<main id="p5" hidden><section class="card"><h2 data-i="tS"></h2>
+ <label data-i="brand"></label><div class="chips" id="sb1"></div>
+ <label data-i="model"></label><div class="chips" id="sm1"></div>
+ <label data-i="cat"></label><div class="chips" id="sc1"></div>
+ <label data-i="qc"></label><input id="sq" data-p="code2" dir="ltr" autocomplete="off" style="margin-bottom:.9rem">
+ <div class="tw"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div><p class="mut" id="nr"></p>
+</section></main>
+
+<main id="p6" hidden>
+ <form id="fi" class="card" autocomplete="off">
+  <h2 data-i="ni"></h2>
+  <div class="g">
+   <div><label data-i="name2"></label><input name="iname" required></div>
+   <div><label data-i="catO"></label><input name="cat" list="icl"></div>
+   <div><label data-i="qty"></label><input name="qty" type="number" min="0" step="1" inputmode="numeric" value="1" required></div>
+   <div><label data-i="buy"></label><input name="cost" type="number" min="0" step="any" inputmode="decimal" required></div>
+   <div><label data-i="pct"></label><input name="pct" type="number" min="0" step="any" inputmode="decimal" value="30" required></div>
+  </div>
+  <div class="pvt" id="ipv"></div>
+  <button class="pri" data-i="add"></button>
+  <datalist id="icl"></datalist>
+ </form>
+ <div class="card" id="lasti" hidden><h2 data-i="lastI"></h2><div class="strip" id="lis"></div><div class="act"><button id="lip" data-i="print"></button></div></div>
+ <section class="card"><h2 data-i="sS"></h2>
+  <input id="iq" data-p="iq2" autocomplete="off" style="margin-bottom:.9rem">
+  <div class="tw"><table><thead id="ith"></thead><tbody id="itb"></tbody></table></div><p class="mut" id="inr"></p></section>
+</main>
+<main id="p7" hidden><section class="card"><h2 data-i="sR"></h2>
+  <input id="iqr" data-p="iq2" autocomplete="off" style="margin-bottom:.9rem">
+  <div class="tw"><table><thead id="rth"></thead><tbody id="rtb"></tbody></table></div><p class="mut" id="rnr"></p></section></main>
+<main id="p8" hidden><section class="card"><h2 data-i="oD"></h2>
+ <label data-i="openCash"></label><input id="oc" type="number" min="0" step="any" inputmode="decimal" style="max-width:16rem">
+ <div class="pvt" id="pn" style="margin-top:.8rem"></div></section></main>
+<main id="p9" hidden>
+ <section class="card"><h2 data-i="repClose"></h2>
+  <div class="tiles" id="rt"></div>
+  <div class="tw"><table><thead id="rh"></thead><tbody id="rl"></tbody></table></div>
+  <form id="fr" class="row wrap" autocomplete="off" style="margin-top:.8rem">
+   <select name="kind"><option value="rin" data-i="kin"></option><option value="rpart" data-i="kpart"></option><option value="rmat" data-i="kmat"></option></select>
+   <input name="desc" data-p="desc2">
+   <input name="amount" type="number" min="0" step="any" inputmode="decimal" required data-p="amount">
+   <select name="pmeth"></select>
+   <button class="pri" data-i="ad"></button>
+  </form>
+  <div class="act"><button id="rc" class="pri"></button><span id="rcs" class="mut"></span></div>
+ </section>
+ <section class="card"><h2 data-i="pend"></h2><p class="mut" data-i="pendNote"></p>
+  <div class="tw"><table><thead id="pdh"></thead><tbody id="pdb"></tbody></table></div></section>
+ <section class="card"><h2 data-i="saleClose"></h2>
+  <div class="tiles" id="stt"></div>
+  <div class="tw"><table><thead id="sh"></thead><tbody id="sl"></tbody></table></div>
+  <div class="act"><button id="sc" class="pri"></button><span id="scs" class="mut"></span></div>
+ </section>
+ <section class="card"><h2 data-i="drawer"></h2><div class="tiles" id="dw"></div></section>
+</main>
+</div>
+
+<div id="dlm" hidden><div class="bx"><h2 id="dlt"></h2><div id="dli" class="mut" style="margin-bottom:.7rem"></div>
+ <label data-i="restAmt"></label><input id="dla" type="number" min="0" step="any" inputmode="decimal">
+ <label data-i="method" style="margin-top:.6rem"></label><select id="dlp" style="width:100%"></select>
+ <div class="act"><button class="pri" id="dlok" data-i="ok2"></button><button id="dlx" data-i="cancel"></button></div></div></div>
+<div id="pkm" hidden><div class="bx"><h2 data-i="pickp"></h2><input id="pkq" data-p="mdl2" autocomplete="off" style="margin-bottom:.7rem"><div id="pkr"></div><div class="act"><button id="pkc" data-i="close"></button></div></div></div>
+<div id="lbl" hidden><div class="bx"><div class="strip" id="strip"></div>
+ <div class="act noprint"><button class="pri" id="pb"></button><button id="cb"></button></div></div></div>
+
+<script src="database.js"></script>
+<script src="theme.js"></script>
+<script src="phone-explode.js"></script>
+<script src="intro.js"></script>
+<script src="brand.js"></script>
+<script src="star.js"></script>
+<script src="install.js"></script>
+<script src="extras.js"></script>
+<script src="skip.js"></script>
+</body>
+</html>
